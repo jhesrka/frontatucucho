@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  box-sizing: border-box;
+}
+@layer utilities {
+  .animate-drop {
+    animation: dropIn 0.8s ease-in-out infinite;
+  }
+
+  @keyframes dropIn {
+    0% {
+      transform: translateY(-50px);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+    100% {
+      transform: translateY(5px);
+      opacity: 0;
+    }
+  }
+}
+@layer color {
+  .blue950 {
+    @apply text-blue-950;
+  }
+  .shadow-bottom1 {
+    box-shadow: 0 8px 8px -2px rgba(199, 199, 199, 0.985);
+  }
+}
+@layer components {
+  .input {
+    @apply border-2 border-gray-300 rounded-md py-2 px-4 w-full transition-all duration-300 ease-in-out 
+         focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-gray-100 shadow-sm 
+         focus:shadow-md;
+  }
+  /* Floating label para SELECT */
+  /* index.css o styles.css */
+  /* ✅ index.css */
+  .select-floating {
+    @apply w-full border-b-2 border-gray-300 bg-transparent py-2 px-1 text-gray-800 rounded-md
+         focus:outline-none focus:border-green-500 transition-all duration-300 ease-in-out
+         focus:ring-1 focus:ring-green-300 focus:shadow-md;
+  }
+
+  .label-floating {
+    @apply absolute left-1 top-2 text-gray-500 text-sm transition-all duration-300;
+  }
+  /* 🌟 Base reutilizable para todos los botones */
+  .btn-base {
+    @apply relative text-sm overflow-hidden py-2 px-4 rounded-lg font-semibold flex justify-center items-center gap-2 
+         shadow-md transition-all duration-300 ease-out hover:-translate-y-[2px] hover:shadow-xl active:scale-95 
+         focus:outline-none focus:ring-2;
+  }
+
+  /* ✨ Brillo común para todos */
+  .btn-base::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.15) 50%,
+      transparent 100%
+    );
+    transform: skewX(-20deg);
+    z-index: 0;
+    pointer-events: none;
+    transition: none;
+  }
+
+  .btn-base:hover::before,
+  .btn-base:active::before {
+    animation: shine 0.6s ease-out forwards;
+  }
+
+  .btn-base > * {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* 🌈 Keyframes */
+  @keyframes shine {
+    0% {
+      left: -75%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  /* 🎯 Botón principal */
+  .btn {
+    @apply btn-base bg-blue-950 text-white focus:ring-blue-400;
+  }
+
+  /* 🛑 Eliminar */
+  .btn-eliminar {
+    @apply btn-base bg-red-600 text-white hover:bg-red-500 focus:ring-red-400;
+  }
+
+  /* 💤 Cancelar */
+  .btn-cancelar {
+    @apply btn-base bg-gray-100 text-gray-700 hover:bg-gray-50 focus:ring-gray-300;
+  }
+
+  /* ⚙️ Opción (más discreto, pero con estilo) */
+  .btn-option {
+    @apply btn-base bg-gray-100 text-gray-800 text-sm px-3 py-1.5 hover:bg-gray-200 focus:ring-gray-300;
+  }
+
+  .error-validation {
+    @apply text-red-500 text-center font-semibold text-sm;
+  }
+  .error-validation-bg {
+    @apply bg-red-600 rounded-lg p-1 font-bold text-center text-white text-xs;
+  }
+  .nav-link {
+    @apply text-lg font-semibold text-blue-950 hover:text-blue-900 transition-colors;
+  }
+  .nav-link-items {
+    @apply flex items-center justify-center gap-1 text-blue-950 bg-white p-4 rounded-lg text-center shadow-md md:flex-1;
+  }
+  /* en tu index.css o globals.css */
+  .btn-icon {
+    @apply flex items-center gap-1 text-white px-3 py-1 rounded text-sm transition-all;
+  }
+  .btn-submenu {
+    @apply flex items-center gap-2 w-full px-2 py-1 text-sm hover:bg-gray-100 text-blue-950 font-semibold;
+  }
+  @media (max-width: 768px) {
+    .modal-fullscreen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: 100vw !important;
+      max-height: 100vh !important;
+      border-radius: 0 !important;
+    }
+  }
+}
