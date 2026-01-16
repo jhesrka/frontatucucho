@@ -379,32 +379,7 @@ export const usePost = create((set, get) => ({
     }
   },
   // Estado inicial
-  userPostStatus: {
-    freePostsRemaining: 0,
-    subscriptionStatus: null, // ACTIVA, EXPIRADA, etc
-  },
 
-  // Método para obtener estado de posts del usuario
-  getUserPostStatus: async () => {
-    set({ loadingPost: true, errorPost: null });
-    try {
-      const res = await api.get("/api/subscriptions/status"); // endpoint backend
-      set({
-        userPostStatus: {
-          freePostsRemaining: res.data.freePostsRemaining,
-          subscriptionStatus: res.data.subscriptionStatus,
-        },
-      });
-    } catch (error) {
-      const msg =
-        error?.response?.data?.message ||
-        error.message ||
-        "Error al obtener estado de posts";
-      set({ errorPost: msg });
-    } finally {
-      set({ loadingPost: false });
-    }
-  },
   updatePost: async (postId, updatedFields) => {
     set({ loadingUpdate: true, errorUpdate: null });
 

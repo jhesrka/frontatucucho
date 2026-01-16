@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import Swal from "sweetalert2";
-import { useCategorieStore } from "../../../context/admin/categorie";
+import { useCategorieStore } from "../../../context/admin/category";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import { CreatingPostAnimated } from "../../../utils";
 
@@ -151,19 +151,18 @@ const CategoriasNegocios = () => {
           <button
             type="submit"
             disabled={createStatus === "pending" || updateStatus === "pending"}
-            className={`mx-auto btn ${
-              editandoId
+            className={`mx-auto btn ${editandoId
                 ? "bg-green-700 hover:bg-green-800"
                 : "bg-blue-950 hover:bg-blue-900"
-            } text-white px-6 py-2 rounded transition`}
+              } text-white px-6 py-2 rounded transition`}
           >
             {editandoId
               ? updateStatus === "pending"
                 ? "Actualizando..."
                 : "Actualizar"
               : createStatus === "pending"
-              ? "Creando..."
-              : "Crear"}
+                ? "Creando..."
+                : "Crear"}
           </button>
 
           {editandoId && (
@@ -200,7 +199,7 @@ const CategoriasNegocios = () => {
               <p className="text-5xl text-gray-500 text-center">{cat.icono}</p>
               {cat.soloComision && (
                 <span className="text-xs text-red-600 font-semibold mt-1 text-center">
-                 CATEGORIA SOLO POR  COMISIÓN
+                  CATEGORIA SOLO POR  COMISIÓN
                 </span>
               )}
             </div>
